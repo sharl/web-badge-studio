@@ -1,12 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+Web Badge Studio - plain-language UI prototype
+Based on Web Badge Studio by usokawa (https://github.com/usokawa/web-badge-studio).
+Modified to add Japanese text labels, step explanations, and a prominent Bluetooth ID display.
+
+Copyright (c) 2026 usokawa_.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Web Badge Studio</title>
+    <title>Web Badge Studio（文字説明版）</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
   <!-- <script src="cjpegli.js"></script> -->
   <style>
@@ -454,7 +468,7 @@
 
     #panel-editor {
       &[data-mode="audio"] :is(.crop-guide, #group-fps, #toolbar-rotate, .rotate-ring),
-      &:not([data-mode="audio"]) :is(#stage-audio-icon, #group-total),
+      &:not([data-mode="audio"]) :is(#stage-audio-icon, #group-total, #btn-close-audio),
       &:not([data-mode="video"]):not([data-mode="audio"]) #trim-panel,
       &:not([data-mode="image"]) #stage-image,
       &:not([data-mode="video"]) #stage-video {
@@ -807,149 +821,2213 @@
       font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
+
+    /* Plain-language prototype additions */
+    body {
+      font-size: 16px;
+    }
+
+    .btn {
+      gap: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+    }
+
+    .btn-icon {
+      width: auto;
+      min-width: 44px;
+      height: auto;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-label {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .nav-tab {
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      flex-wrap: wrap;
+      height: auto;
+      min-height: 64px;
+      padding-block: 8px;
+      overflow-x: visible;
+    }
+
+    .toolbar.sub-toolbar {
+      min-height: 56px;
+    }
+
+    .connection-guide {
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-block-end: 2px solid var(--border-subtle);
+      line-height: 1.6;
+    }
+
+    .connect-note {
+      max-width: 980px;
+      font-size: 16px;
+    }
+
+    .connect-note strong {
+      margin-inline-end: 8px;
+    }
+
+    body[data-connected="true"] #connect-note {
+      display: none;
+    }
+
+    .badge-identity {
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      overflow: visible;
+      font-size: 16px;
+      white-space: normal;
+    }
+
+    .badge-identity > span {
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .identity-label {
+      font-weight: 700;
+    }
+
+    #text-name {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .badge-identity .badge-mac {
+      color: var(--fg-primary);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .identity-check {
+      flex-basis: 100%;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .badge-panel {
+      overflow-y: auto;
+    }
+
+    .command-group {
+      width: min(820px, 100%);
+      gap: 18px;
+    }
+
+    .command-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .command-help {
+      margin: 0;
+      color: var(--fg-primary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .step-guide,
+    .gallery-guide,
+    .trim-guide {
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .step-guide {
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .gallery-guide {
+      border-block-start: 1px solid var(--border-subtle);
+    }
+
+    .trim-guide {
+      padding: 0;
+    }
+
+    .field-label,
+    .status-label {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .asset-dock {
+      height: auto;
+      min-height: 88px;
+      padding-block: 10px;
+    }
+
+    .thumb-list {
+      min-width: 0;
+    }
+
+    .status-bar {
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      height: auto;
+      min-height: 52px;
+      padding-block: 8px;
+      font-size: 16px;
+    }
+
+    .preview-actions {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #modal-preview .btn-icon {
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 12px;
+    }
+
+    #modal-preview .btn-label {
+      font-size: 15px;
+    }
+
+    .preview-text.counter,
+    .preview-text.details {
+      padding: 8px 12px;
+      color: var(--fg-primary);
+      background: light-dark(rgba(255, 255, 255, 0.92), rgba(30, 30, 30, 0.92));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .preview-text.details {
+      font-size: 16px;
+    }
+
+    .progress-label {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .progress-text {
+      font-size: 16px;
+    }
+
+    /* Readability revision: hierarchy, readable disabled state, no clipped strips */
+    :root {
+      --border-strong: light-dark(#68707a, #a7adb5);
+      --bg-button: light-dark(#ffffff, #2b2b2b);
+      --bg-button-hover: light-dark(#eef4ff, #3a3a3a);
+      --bg-primary: light-dark(#005fcc, #8ec5ff);
+      --fg-on-primary: light-dark(#ffffff, #07182e);
+      --border-primary: light-dark(#004a9e, #c7e2ff);
+      --fg-disabled: light-dark(#3f444a, #e2e2e2);
+      --bg-guide: light-dark(#eaf2ff, #18283f);
+    }
+
+    html {
+      height: auto;
+    }
+
+    body {
+      height: auto;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: auto;
+    }
+
+    .nav-tabs,
+    .connection-guide,
+    .gallery-guide,
+    .asset-dock,
+    .status-bar {
+      flex: 0 0 auto;
+    }
+
+    .panel-container {
+      flex: 1 0 auto;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .panel {
+      overflow: visible;
+    }
+
+    .panel:not(.active) {
+      display: none;
+    }
+
+    .panel.active {
+      display: flex;
+      contain: none;
+      content-visibility: visible;
+    }
+
+    .nav-tabs {
+      height: auto;
+      min-height: 58px;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .nav-tab {
+      min-height: 58px;
+      padding: 10px 16px;
+      color: var(--fg-primary);
+      background: var(--bg-app);
+      border-block-end: 5px solid transparent;
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface);
+      border-block-end-color: var(--color-accent);
+    }
+
+    .connection-guide {
+      padding: 16px;
+      background: var(--bg-guide);
+      border-inline-start: 8px solid var(--color-accent);
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .connect-note strong,
+    .identity-label {
+      display: block;
+      margin-block-end: 6px;
+      font-size: 18px;
+    }
+
+    .connect-note,
+    .identity-check,
+    .command-help,
+    .step-guide,
+    .gallery-guide,
+    .trim-guide {
+      max-width: 42em;
+      line-height: 1.75;
+    }
+
+    .identity-check {
+      margin-block-start: 6px;
+    }
+
+    .toolbar {
+      gap: 10px;
+      padding: 12px 16px;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .btn-icon {
+      min-height: 50px;
+      padding: 10px 16px;
+      color: var(--fg-primary);
+      background: var(--bg-button);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-label {
+      white-space: normal;
+      text-align: left;
+    }
+
+    @media (hover: hover) {
+      .btn-icon:not(:disabled):hover {
+        background: var(--bg-button-hover);
+      }
+    }
+
+    #btn-connect,
+    #btn-upload-image,
+    #btn-upload-video {
+      padding: 12px 22px;
+      color: var(--fg-on-primary);
+      background: var(--bg-primary);
+      border: 3px solid var(--border-primary);
+      font-size: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    #btn-connect .btn-label,
+    #btn-upload-image .btn-label,
+    #btn-upload-video .btn-label {
+      font-size: 18px;
+    }
+
+    .btn:disabled,
+    select:disabled,
+    input:disabled {
+      opacity: 1;
+      color: var(--fg-disabled);
+      cursor: not-allowed;
+    }
+
+    .btn-icon:disabled {
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .input-chip {
+      min-height: 50px;
+      height: auto;
+      padding: 8px 14px;
+      background: var(--bg-button);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .input-chip:has(:disabled) {
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .field-group {
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .badge-panel {
+      padding: 24px 16px 32px;
+      overflow: visible;
+    }
+
+    .command-group {
+      width: min(52rem, 100%);
+      gap: 16px;
+    }
+
+    .command-item {
+      width: 100%;
+      gap: 10px;
+      padding: 18px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+
+    .command-help {
+      margin: 0;
+    }
+
+    .step-guide,
+    .gallery-guide {
+      margin: 16px;
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-inline-start: 6px solid var(--color-accent);
+      border-radius: 10px;
+    }
+
+    .step-guide strong,
+    .gallery-guide strong,
+    .trim-guide strong {
+      display: block;
+      margin-block-end: 6px;
+      font-size: 18px;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-inline-start: 1.5em;
+    }
+
+    .step-list li + li {
+      margin-block-start: 4px;
+    }
+
+    .crop-stage {
+      flex: 0 0 auto;
+      height: clamp(340px, 54dvh, 680px);
+      min-height: 340px;
+    }
+
+    .trim-panel {
+      overflow-x: visible;
+    }
+
+    .row-params {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    }
+
+    .row-params > :nth-child(1),
+    .row-params > :nth-child(2),
+    .row-params > .param-slot-end {
+      justify-self: stretch;
+    }
+
+    .param-slot-end {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery-guide {
+      position: static;
+    }
+
+    .asset-dock {
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-block-start: 2px solid var(--border-strong);
+      touch-action: auto;
+    }
+
+    .thumb-list {
+      flex: 1 1 16rem;
+      min-height: 64px;
+      padding-block: 4px;
+    }
+
+    .status-bar {
+      border-block-start: 2px solid var(--border-strong);
+    }
+
+    .status-item {
+      padding: 4px 0;
+    }
+
+    dialog#modal-preview {
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 16px;
+      overflow-y: auto;
+      touch-action: auto;
+    }
+
+    #modal-preview .preview-bar {
+      position: static;
+      width: min(72rem, 100%);
+      margin-inline: auto;
+    }
+
+    #modal-preview .preview-stage {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      width: min(72rem, 100%);
+      margin-inline: auto;
+    }
+
+    #modal-preview .btn-icon {
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    #modal-preview .btn-label {
+      text-align: center;
+    }
+
+    #modal-preview .preview-image {
+      max-width: min(90dvw, 42rem);
+      max-height: 48dvh;
+    }
+
+    .btn-icon.active {
+      border-color: var(--color-accent);
+      box-shadow: inset 0 0 0 2px var(--color-accent), var(--shadow-sm);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .preview-text.details {
+      max-width: 42em;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 720px) {
+      .btn-label {
+        font-size: 15px;
+      }
+
+      .badge-identity .badge-mac {
+        font-size: 26px;
+      }
+
+      .command-item {
+        padding: 14px;
+      }
+
+      .step-guide,
+      .gallery-guide {
+        margin: 12px;
+      }
+
+      #modal-preview .preview-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      #modal-preview .preview-bar .slot-center,
+      #modal-preview .preview-bar .slot-end {
+        grid-column: 1;
+        justify-self: center;
+      }
+
+      #modal-preview .preview-stage {
+        grid-template-areas:
+          "upload upload"
+          "image image"
+          "prev next"
+          "download download";
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      #modal-preview .preview-image {
+        max-width: 86dvw;
+        max-height: 42dvh;
+      }
+    }
+
+    /* One-screen revision: no page scroll, stage absorbs leftover height */
+    html, body {
+      height: 100dvh;
+    }
+
+    body {
+      min-height: 0;
+      overflow: hidden;
+      font-size: 15px;
+    }
+
+    .nav-tabs {
+      min-height: 46px;
+    }
+
+    .nav-tab {
+      min-height: 46px;
+      padding: 6px 14px;
+      font-size: 16px;
+    }
+
+    .connection-guide {
+      padding: 8px 16px;
+    }
+
+    .connect-note {
+      max-width: none;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .connect-note strong {
+      display: inline;
+      margin: 0 10px 0 0;
+      font-size: 16px;
+    }
+
+    .connect-note br {
+      display: none;
+    }
+
+    .badge-identity {
+      gap: 2px 16px;
+      font-size: 15px;
+    }
+
+    .identity-label {
+      display: inline;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    #text-name {
+      font-size: 17px;
+    }
+
+    .badge-identity .badge-mac {
+      font-size: clamp(22px, 3.2vw, 30px);
+      line-height: 1.2;
+    }
+
+    .identity-check {
+      flex-basis: auto;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .panel-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      gap: 8px;
+      min-height: 0;
+      padding: 8px 14px;
+    }
+
+    .toolbar.sub-toolbar {
+      min-height: 0;
+      padding-block: 6px;
+    }
+
+    .btn-icon {
+      min-height: 44px;
+      padding: 7px 14px;
+    }
+
+    .btn-label {
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    #btn-connect,
+    #btn-upload-image,
+    #btn-upload-video {
+      padding: 8px 20px;
+      font-size: 16px;
+    }
+
+    #btn-connect .btn-label,
+    #btn-upload-image .btn-label,
+    #btn-upload-video .btn-label {
+      font-size: 16px;
+    }
+
+    .input-chip {
+      min-height: 44px;
+      padding: 6px 12px;
+    }
+
+    /* Badge panel: keep the three short command cards side by side */
+    .badge-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      scroll-padding-block-end: 18px;
+    }
+
+    .section-heading {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .command-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      width: 100%;
+      gap: 10px;
+      margin-block-end: 16px;
+    }
+
+    .command-item {
+      width: auto;
+      min-width: 0;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .command-item .field-group {
+      width: 100%;
+      min-width: 0;
+      gap: 8px;
+    }
+
+    .command-item .btn-icon,
+    .command-item .input-chip {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .command-item .btn-label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .command-item .input-chip {
+      flex-wrap: wrap;
+    }
+
+    .command-item select {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .command-help {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Editor: guide as one compact band, stage flexes to leftover height */
+    .step-guide,
+    .gallery-guide {
+      margin: 8px 16px 0;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .step-guide strong,
+    .gallery-guide strong,
+    .trim-guide strong {
+      display: inline;
+      margin: 0 12px 0 0;
+      font-size: 15px;
+    }
+
+    .step-list {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px 28px;
+      padding-inline-start: 1.4em;
+    }
+
+    .step-list li + li {
+      margin-block-start: 0;
+    }
+
+    .gallery-guide {
+      margin-block-start: 10px;
+      margin-block-end: 0;
+    }
+
+    .gallery-guide br {
+      display: none;
+    }
+
+    .crop-stage {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+      margin-block-start: 8px;
+    }
+
+    .trim-panel {
+      gap: 8px;
+      padding: 10px 16px;
+    }
+
+    .trim-guide {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .row-timeline {
+      margin-block-end: 0;
+    }
+
+    .row-params {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: 8px;
+    }
+
+    .asset-dock {
+      gap: 10px;
+      min-height: 0;
+      padding: 8px 16px;
+    }
+
+    .thumb-list {
+      min-height: 54px;
+      padding-block: 2px;
+    }
+
+    .thumb-item {
+      width: 54px;
+    }
+
+    .status-bar {
+      min-height: 42px;
+      padding: 6px 16px;
+      font-size: 15px;
+    }
+
+    .status-item {
+      padding: 0;
+    }
+
+    dialog#modal-preview {
+      gap: 10px;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+
+    #modal-preview .preview-image {
+      max-height: min(52dvh, calc(100dvh - 290px));
+    }
+
+    .preview-text.details {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Short windows: tighten further instead of scrolling the page */
+    @media (max-height: 780px) {
+      .nav-tabs, .nav-tab { min-height: 40px; }
+      .connection-guide { padding-block: 6px; }
+      .badge-identity .badge-mac { font-size: 22px; }
+      .toolbar { padding-block: 6px; }
+      .btn-icon, .input-chip { min-height: 40px; }
+      .step-guide, .gallery-guide {
+        margin-block-start: 6px;
+        padding-block: 6px;
+        font-size: 13.5px;
+      }
+      .crop-stage { margin-block-start: 6px; }
+      .badge-panel { padding-block: 10px; }
+      .command-item { padding: 11px; }
+      .asset-dock { padding-block: 6px; }
+      .thumb-list { min-height: 46px; }
+      .thumb-item { width: 46px; }
+      .status-bar { min-height: 38px; padding-block: 4px; }
+    }
+
+    /* Narrower windows: compact the cards, but keep all three in one row */
+    @media (max-width: 900px) {
+      .badge-panel {
+        padding-block-start: 10px;
+        padding-inline: 12px;
+      }
+      .section-heading {
+        margin-block-end: 8px;
+      }
+      .command-group {
+        gap: 8px;
+      }
+      .command-item {
+        padding: 10px;
+      }
+      .command-item .btn-icon,
+      .command-item .input-chip {
+        padding-inline: 10px;
+      }
+      .btn-label {
+        white-space: normal;
+      }
+    }
+
+    /* Very narrow windows: cards stack; only the panel interior may scroll */
+    @media (max-width: 640px) {
+      .command-group {
+        grid-template-columns: 1fr;
+      }
+      .badge-panel {
+        padding-block-end: 22px;
+        overflow-y: auto;
+        scroll-padding-block-end: 22px;
+      }
+    }
+
+    /* Step navigation: 1 connect, then 2 edit. Selected tab is filled. */
+    .nav-tabs {
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--bg-app);
+    }
+
+    .nav-tab {
+      flex: 1 1 0;
+      min-width: 0;
+      color: var(--fg-primary);
+      background: var(--bg-button);
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .nav-tab:not(.active):hover {
+      background: var(--bg-button-hover);
+    }
+
+    .nav-tab.active {
+      color: var(--fg-on-primary);
+      background: var(--bg-primary);
+      border: 3px solid var(--border-primary);
+    }
+
+    .nav-step-arrow {
+      flex: 0 0 auto;
+      color: var(--fg-primary);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Connect/disconnect lives in the persistent ID band, reachable from both screens */
+    .connection-guide {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #connect-note,
+    #badge-identity {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    #btn-connect,
+    #btn-debug {
+      flex: 0 0 auto;
+    }
+
+    /* Stage-first editor revision: controls move aside, explanations stay terse */
+    .nav-tabs {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding-block: 4px;
+    }
+
+    .nav-tab {
+      min-height: 44px;
+      padding-block: 5px;
+    }
+
+    .connection-guide {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+    }
+
+    .connect-note {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .identity-check {
+      font-size: 13.5px;
+    }
+
+    .panel-container {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    #panel-editor.active {
+      display: grid;
+      grid-template-columns: clamp(248px, 27vw, 324px) minmax(0, 1fr);
+      grid-template-rows: auto auto auto minmax(0, 1fr);
+      grid-template-areas:
+        "controls stage"
+        "guide stage"
+        "rotate stage"
+        "trim stage";
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #panel-editor > header.toolbar {
+      grid-area: controls;
+      flex-direction: column;
+      align-items: stretch;
+      flex-wrap: nowrap;
+      gap: 7px;
+      min-height: 0;
+      padding: 10px;
+      overflow: visible;
+      border-inline-end: 2px solid var(--border-strong);
+      border-block-end: none;
+    }
+
+    #panel-editor > header.toolbar > :is(.btn-icon, .input-chip, #group-pixelated) {
+      width: 100%;
+      min-width: 0;
+    }
+
+    #panel-editor > header.toolbar .btn-icon,
+    #panel-editor > header.toolbar .input-chip {
+      min-height: 42px;
+      padding: 6px 12px;
+    }
+
+    #panel-editor > header.toolbar .btn-icon {
+      justify-content: flex-start;
+    }
+
+    #panel-editor > header.toolbar .input-chip {
+      justify-content: space-between;
+    }
+
+    #group-pixelated .btn-icon {
+      width: 100%;
+    }
+
+    #btn-extract:not(:disabled) {
+      color: var(--fg-on-primary);
+      background: var(--bg-primary);
+      border: 3px solid var(--border-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    #panel-editor .step-guide {
+      grid-area: guide;
+      margin: 0;
+      padding: 7px 12px;
+      border: none;
+      border-inline-end: 2px solid var(--border-strong);
+      border-block-start: 1px solid var(--border-subtle);
+      border-radius: 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    #panel-editor .step-guide strong {
+      display: inline;
+      margin: 0 10px 0 0;
+      font-size: 14px;
+    }
+
+    #toolbar-rotate {
+      grid-area: rotate;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      min-height: 0;
+      padding: 8px 10px;
+      overflow: visible;
+      border-inline-end: 2px solid var(--border-strong);
+      border-block-start: 1px solid var(--border-subtle);
+      border-block-end: none;
+    }
+
+    #toolbar-rotate .input-chip {
+      min-height: 38px;
+      margin-inline-start: auto;
+      padding: 4px 10px;
+    }
+
+    #range-rotation {
+      order: 3;
+      flex: 1 1 100%;
+      min-width: 0;
+      margin: 0;
+    }
+
+    #crop-stage {
+      grid-area: stage;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      min-height: 42dvh;
+      margin: 0;
+    }
+
+    #trim-panel {
+      grid-area: trim;
+      min-height: 0;
+      gap: 8px;
+      padding: 9px 10px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border-inline-end: 2px solid var(--border-strong);
+      border-block-start: 1px solid var(--border-subtle);
+      border-block-end: none;
+      scrollbar-width: thin;
+    }
+
+    .trim-guide {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .trim-guide strong {
+      display: inline;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    #trim-panel .row-timeline {
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+    }
+
+    #trim-panel #btn-play {
+      width: 100%;
+      min-height: 40px;
+      justify-content: flex-start;
+      padding: 5px 12px;
+    }
+
+    #trim-panel .timeline-track {
+      flex: 1 1 100%;
+      min-width: 0;
+      height: 28px;
+    }
+
+    #trim-panel .row-params {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    #trim-panel .param-slot-end {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    #trim-panel .input-chip {
+      width: 100%;
+      min-height: 40px;
+      justify-content: space-between;
+      padding: 5px 10px;
+    }
+
+    .gallery-guide {
+      flex: 0 0 32px;
+      height: 32px;
+      margin: 0;
+      padding: 5px 16px;
+      overflow: hidden;
+      border: none;
+      border-block-start: 2px solid var(--border-strong);
+      border-radius: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .gallery-guide strong {
+      display: inline;
+      margin: 0 12px 0 0;
+      font-size: 14px;
+    }
+
+    .asset-dock {
+      flex: 0 0 74px;
+      flex-wrap: nowrap;
+      height: 74px;
+      min-height: 74px;
+      gap: 10px;
+      padding: 7px 12px;
+      overflow: hidden;
+    }
+
+    .asset-dock .btn-icon {
+      min-height: 44px;
+      padding: 6px 12px;
+    }
+
+    .asset-dock .btn-label {
+      white-space: nowrap;
+    }
+
+    .thumb-list {
+      flex: 1 1 auto;
+      min-width: 96px;
+      min-height: 58px;
+      height: 58px;
+      padding: 1px 2px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .thumb-item {
+      width: 56px;
+      height: 56px;
+    }
+
+    .status-bar {
+      flex: 0 0 40px;
+      flex-wrap: nowrap;
+      height: 40px;
+      min-height: 40px;
+      gap: 16px;
+      padding: 5px 16px;
+      overflow: hidden;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .status-item {
+      min-width: 0;
+      padding: 0;
+    }
+
+    @media (max-height: 700px) {
+      .nav-tabs,
+      .nav-tab {
+        min-height: 40px;
+      }
+
+      .connection-guide {
+        padding-block: 5px;
+      }
+
+      .badge-identity .badge-mac {
+        font-size: 22px;
+      }
+
+      #panel-editor > header.toolbar {
+        gap: 5px;
+        padding: 7px 9px;
+      }
+
+      #panel-editor > header.toolbar .btn-icon,
+      #panel-editor > header.toolbar .input-chip {
+        min-height: 38px;
+        padding-block: 4px;
+      }
+
+      #panel-editor .step-guide {
+        padding-block: 5px;
+      }
+
+      #toolbar-rotate {
+        padding-block: 6px;
+      }
+
+      #crop-stage {
+        min-height: 44dvh;
+      }
+
+      .gallery-guide {
+        flex-basis: 28px;
+        height: 28px;
+        padding-block: 3px;
+      }
+
+      .asset-dock {
+        flex-basis: 64px;
+        height: 64px;
+        min-height: 64px;
+        padding-block: 5px;
+      }
+
+      .thumb-list {
+        min-height: 50px;
+        height: 50px;
+      }
+
+      .thumb-item {
+        width: 48px;
+        height: 48px;
+      }
+
+      .status-bar {
+        flex-basis: 36px;
+        height: 36px;
+        min-height: 36px;
+        padding-block: 3px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #panel-editor.active {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #panel-editor > header.toolbar {
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 7px;
+        padding: 7px 9px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-inline-end: none;
+        border-block-end: 2px solid var(--border-strong);
+        scrollbar-width: thin;
+      }
+
+      #panel-editor > header.toolbar > :is(.btn-icon, .input-chip, #group-pixelated) {
+        flex: 0 0 auto;
+        width: auto;
+      }
+
+      #group-pixelated .btn-icon {
+        width: auto;
+      }
+
+      #panel-editor .step-guide {
+        flex: 0 0 auto;
+        padding: 5px 10px;
+        overflow: hidden;
+        border-inline-end: none;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      #toolbar-rotate {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        padding: 5px 9px;
+        border-inline-end: none;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      #range-rotation {
+        order: 0;
+        flex: 1 1 auto;
+      }
+
+      #crop-stage {
+        flex: 1 1 auto;
+        min-height: 42dvh;
+      }
+
+      #trim-panel {
+        flex: 0 1 auto;
+        max-height: 26dvh;
+        border-inline-end: none;
+      }
+
+      #trim-panel .row-timeline {
+        flex-wrap: nowrap;
+      }
+
+      #trim-panel #btn-play {
+        width: auto;
+      }
+
+      #trim-panel .timeline-track {
+        flex: 1 1 auto;
+      }
+
+      #trim-panel .row-params {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+
+      .asset-dock .btn-icon {
+        padding-inline: 8px;
+      }
+
+      .asset-dock .btn-label {
+        font-size: 13px;
+      }
+
+      .status-bar {
+        gap: 10px;
+        padding-inline: 10px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .status-label {
+        display: none;
+      }
+
+      .asset-dock {
+        gap: 6px;
+        padding-inline: 8px;
+      }
+
+      .thumb-list {
+        min-width: 64px;
+      }
+    }
+
+    /* 150% text-size revision: design for scaled text first.
+       Wider control column, one-line labels, visible rotation slider,
+       full-width gallery, and text bands that grow instead of clipping. */
+    #panel-editor.active {
+      grid-template-columns: clamp(330px, 38vw, 400px) minmax(0, 1fr);
+    }
+
+    /* Labels stay on one line; wrapping, if any, happens between chunks. */
+    #panel-editor .btn-label,
+    #panel-editor .field-label,
+    .nav-tab .btn-label,
+    .asset-dock .btn-label,
+    .command-item .btn-label,
+    .guide-chunk {
+      white-space: nowrap;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    #panel-editor > header.toolbar .btn-icon,
+    #panel-editor > header.toolbar .input-chip {
+      min-width: 0;
+    }
+
+    #panel-editor > header.toolbar .material-symbols-outlined,
+    .asset-dock .material-symbols-outlined {
+      flex: 0 0 auto;
+    }
+
+    #panel-editor .step-guide {
+      line-height: 1.5;
+    }
+
+    /* Rotation slider: thick rail, large knob, contrast on both themes. */
+    #toolbar-rotate {
+      align-items: center;
+    }
+
+    #range-rotation {
+      height: 36px;
+      padding-block: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #range-rotation::-webkit-slider-runnable-track {
+      height: 10px;
+      background: light-dark(#80868b, #9aa0a6);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+    }
+
+    #range-rotation::-webkit-slider-thumb {
+      width: 28px;
+      height: 28px;
+      margin-block-start: -10px;
+      background: var(--color-accent);
+      border: 3px solid var(--bg-surface);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--border-strong), var(--shadow-md);
+      appearance: none;
+    }
+
+    #range-rotation::-moz-range-track {
+      height: 10px;
+      background: light-dark(#80868b, #9aa0a6);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+    }
+
+    #range-rotation::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      background: var(--color-accent);
+      border: 3px solid var(--bg-surface);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--border-strong), var(--shadow-md);
+    }
+
+    #range-rotation:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* Gallery: full-width band; thumbnail area reads as a place to fill. */
+    .gallery-guide {
+      align-self: stretch;
+      width: auto;
+      max-width: none;
+      height: auto;
+      min-height: 34px;
+      margin: 0;
+      padding: 6px 16px;
+      overflow: visible;
+      background: var(--bg-surface);
+      line-height: 1.5;
+      white-space: normal;
+      text-overflow: clip;
+    }
+
+    .asset-dock {
+      align-self: stretch;
+      max-width: none;
+      flex-basis: 84px;
+      height: 84px;
+      min-height: 84px;
+      background: var(--bg-surface);
+    }
+
+    .thumb-list {
+      min-height: 68px;
+      height: 68px;
+      padding: 4px 8px;
+      background: var(--bg-stage);
+      border: 2px dashed var(--border-strong);
+      border-radius: 10px;
+    }
+
+    /* Text bands grow with scaled text instead of clipping it;
+       the stage (flexible) absorbs the difference. */
+    .nav-tabs {
+      height: auto;
+    }
+
+    .status-bar {
+      flex-basis: auto;
+      flex-wrap: wrap;
+      height: auto;
+      min-height: 40px;
+      overflow: visible;
+      white-space: normal;
+    }
+
+    #crop-stage {
+      min-height: 36dvh;
+    }
+
+    @media (max-height: 700px) {
+      .asset-dock {
+        flex-basis: 72px;
+        height: 72px;
+        min-height: 72px;
+      }
+
+      .thumb-list {
+        min-height: 56px;
+        height: 56px;
+      }
+
+      .thumb-item {
+        width: 44px;
+        height: 44px;
+      }
+
+      #crop-stage {
+        min-height: 38dvh;
+      }
+    }
+
+    /* Messages and explanations must be copyable for reporting problems.
+       The body-wide user-select: none above is for drag interactions;
+       these text areas opt back in. */
+    .connect-note,
+    .badge-identity,
+    .section-heading,
+    .step-guide,
+    .gallery-guide,
+    .trim-guide,
+    .audio-empty,
+    .status-bar .status-item,
+    .preview-text,
+    .progress-box,
+    .error-message,
+    [role="alert"],
+    .debug-log,
+    #debug-log {
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text;
+    }
+
+    /* Keep selection off controls and drag surfaces. Icon glyphs are
+       excluded too, so copying a status line does not pick up the
+       material-symbol ligature names. */
+    .btn,
+    .nav-tabs,
+    .crop-stage,
+    .thumb-list,
+    .thumb-item,
+    input[type="range"],
+    .field-label,
+    .unit-label,
+    .material-symbols-outlined {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .status-bar .material-symbols-outlined {
+      cursor: default;
+    }
+
+    /* Upload completion toast. It lives inside the preview dialog
+       because sends start there, and a body-level element would sit
+       under the modal top layer. Overlay only: no layout shift. */
+    .upload-done-toast {
+      position: absolute;
+      inset-block-end: 110px;
+      inset-inline: 0;
+      z-index: 30;
+      width: fit-content;
+      max-width: calc(100% - 32px);
+      margin-inline: auto;
+      padding: 12px 24px;
+      color: var(--fg-primary);
+      background: var(--bg-surface);
+      border: 2px solid var(--color-accent);
+      border-radius: calc(var(--radius-sm) * 2);
+      box-shadow: var(--shadow-md);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity var(--ease-base), transform var(--ease-base), visibility var(--ease-base);
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text;
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+    }
+
+
+    /* In-page error banner. Two copies exist: one for the main page
+       and one inside the preview dialog, because a body-level element
+       would sit under the modal top layer. Text stays copyable. */
+    .error-banner {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: fit-content;
+      max-width: min(92vw, 760px);
+      margin-inline: auto;
+      padding: 12px 16px;
+      color: var(--fg-primary);
+      background: var(--bg-surface);
+      border: 2px solid var(--color-danger);
+      border-radius: calc(var(--radius-sm) * 2);
+      box-shadow: var(--shadow-md);
+      font-size: 16px;
+      line-height: 1.5;
+
+      &[hidden] {
+        display: none;
+      }
+
+      .error-banner-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        -webkit-user-select: text;
+        user-select: text;
+        cursor: text;
+      }
+
+      .btn {
+        flex: none;
+        padding: 4px 12px;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background: var(--bg-field);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+    }
+
+    #error-banner-preview {
+      position: absolute;
+      inset-block-start: 64px;
+      z-index: 40;
+    }
+
+    /* Audio mode: image-only controls leave the left column, so the
+       trim/time fields get the full remaining height instead of being
+       squeezed into a scrolling strip. */
+    #panel-editor.active[data-mode="audio"] {
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        "controls stage"
+        "trim stage";
+    }
+
+    #panel-editor[data-mode="audio"] :is(
+      #group-resolution,
+      #group-max-size,
+      #group-quality,
+      #group-pixelated,
+      .step-guide
+    ) {
+      display: none;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel {
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 14px 12px;
+      overflow: visible;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .row-timeline {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel #btn-play {
+      width: 100%;
+      min-height: 46px;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .timeline-track {
+      flex: 1 1 100%;
+      min-width: 0;
+      height: 34px;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .row-params {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .param-slot-end {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .input-chip {
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel .field-label,
+    #panel-editor[data-mode="audio"] #trim-panel .unit-label {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    #panel-editor[data-mode="audio"] #trim-panel input[type="number"] {
+      flex: 0 1 7ch;
+      width: 7ch;
+      min-width: 5ch;
+      margin-inline-start: auto;
+    }
+
+    /* Audio mode with nothing to edit: one short line instead of
+       meaningless 0.0s trim fields. */
+    #trim-panel.audio-empty-state :is(.trim-guide, .row-timeline, .row-params) {
+      display: none;
+    }
+
+    .audio-empty {
+      padding: 14px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .audio-empty[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      #panel-editor.active[data-mode="audio"] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #panel-editor[data-mode="audio"] #crop-stage {
+        min-height: 24dvh;
+      }
+
+      #panel-editor[data-mode="audio"] #trim-panel {
+        flex: 0 0 auto;
+        max-height: none;
+        overflow: visible;
+      }
+    }
+
+    /* Preview actions in one bottom row: send (primary, colored) and
+       the saves side by side, delete set apart by a gap. 閉じる stays
+       in the top bar; its position is on hold. */
+    #modal-preview .preview-stage {
+      grid-template-areas: "prev image next";
+    }
+
+    .preview-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: min(72rem, 100%);
+      margin-inline: auto;
+    }
+
+    .preview-action-row #btn-delete-frame {
+      margin-inline-start: 28px;
+    }
+
+    /* Keep the completion toast clear of the action row. */
+    .upload-done-toast {
+      inset-block-end: 150px;
+    }
+
+    @media (max-width: 720px) {
+      #modal-preview .preview-stage {
+        grid-template-areas:
+          "image image"
+          "prev next";
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .preview-action-row #btn-delete-frame {
+        margin-inline-start: 12px;
+      }
+    }
+
+    /* Preview overlay structure: the dialog is a vertical stack
+       (top bar / stage / action bar / details). Without the explicit
+       column direction it inherits the modal overlay's row flex and
+       the bars scatter around the image at large text sizes. */
+    dialog#modal-preview[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    #modal-preview .preview-bar {
+      position: static;
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      width: min(72rem, 100%);
+      margin-inline: auto;
+      pointer-events: auto;
+    }
+
+    #modal-preview .preview-bar .slot-center {
+      grid-column: 2;
+      justify-self: center;
+      min-width: 0;
+    }
+
+    #modal-preview .preview-bar .slot-end {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    #modal-preview #btn-close-preview {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+
+    #modal-preview #btn-close-preview .btn-label {
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+
+    #modal-preview .preview-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-areas: "prev image next";
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      justify-items: center;
+      gap: 12px;
+      width: min(72rem, 100%);
+      margin-inline: auto;
+      pointer-events: auto;
+    }
+
+    /* Circular mask: the badge window is round, so the preview shows
+       the inscribed circle only. The square JPEG corners never appear
+       on the badge and read as a black frame when shown. */
+    #modal-preview .preview-image {
+      max-width: 100%;
+      max-height: 100%;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    #modal-preview .preview-action-row {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(6px, 1.5vw, 12px);
+      width: min(72rem, 100%);
+      margin-inline: auto;
+    }
+
+    #modal-preview .preview-action-row > .btn,
+    #modal-preview .preview-action-row > .input-chip {
+      flex: 0 1 auto;
+      min-width: 0;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      word-break: keep-all;
+      padding-inline: clamp(8px, 2vw, 18px);
+    }
+
+    #modal-preview .preview-action-row .btn-label,
+    #modal-preview .preview-action-row .field-label {
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+
+    #modal-preview .preview-action-row #btn-delete-frame {
+      margin-inline-start: clamp(10px, 3vw, 28px);
+    }
+
+    #modal-preview .preview-text.counter,
+    #modal-preview .preview-text.details {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* Keep the completion toast above the action bar and details. */
+    #modal-preview .upload-done-toast {
+      inset-block-end: clamp(160px, 26dvh, 200px);
+    }
+
+    @media (max-width: 720px) {
+      #modal-preview .preview-bar {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      #modal-preview .preview-bar .slot-center { grid-column: 2; }
+      #modal-preview .preview-bar .slot-end { grid-column: 3; }
+
+      #modal-preview .preview-stage {
+        grid-template-areas: "prev image next";
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      #modal-preview .preview-action-row {
+        gap: 6px;
+      }
+
+      #modal-preview .preview-action-row > .btn,
+      #modal-preview .preview-action-row > .input-chip {
+        padding-inline: 8px;
+      }
+
+      #modal-preview .preview-action-row #btn-delete-frame {
+        margin-inline-start: 10px;
+      }
+    }
+
+    /* Development version, bottom-right of the status bar.
+       Remove before release. */
+    .version-label {
+      margin-inline-start: auto;
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body data-connected="false" data-cjpegli="false" data-pixelated="false">
 
-<nav class="nav-tabs">
-  <button id="tab-badge" class="btn nav-tab active" title="Badge Control">
-    <span class="material-symbols-outlined">workspace_premium</span>
+<nav class="nav-tabs" aria-label="手順">
+  <button id="tab-badge" class="btn nav-tab active" title="手順1: バッジ操作（接続する）">
+    <span aria-hidden="true" class="material-symbols-outlined">workspace_premium</span>
+        <span class="btn-label">1. バッジ操作</span>
   </button>
-  <button id="tab-editor" class="btn nav-tab" title="Media Editor">
-    <span class="material-symbols-outlined">photo_library</span>
+  <span aria-hidden="true" class="material-symbols-outlined nav-step-arrow">arrow_forward</span>
+  <button id="tab-editor" class="btn nav-tab" title="手順2: 画像・動画編集（送る画像を作る）">
+    <span aria-hidden="true" class="material-symbols-outlined">photo_library</span>
+        <span class="btn-label">2. 画像・動画編集</span>
   </button>
 </nav>
 
+<div class="connection-guide" aria-live="polite">
+  <div id="connect-note" class="connect-note">
+    <strong>接続前の確認</strong>
+    バッジ画面のIDと、接続後の表示を見比べてください。
+  </div>
+  <div id="badge-identity" class="status-item badge-identity" title="接続中のバッジ">
+    <span class="identity-label">接続中のバッジID</span>
+    <span id="text-name" title="バッジ名"></span>
+    <span id="text-mac" class="badge-mac" title="Bluetooth ID（MACアドレス）"></span>
+    <span class="identity-check">IDが違う場合は切断してください。</span>
+  </div>
+  <button id="btn-connect" class="btn btn-icon" title="バッジへ接続する／切断する">
+    <span aria-hidden="true" id="icon-connect" class="material-symbols-outlined">bluetooth</span>
+    <span class="btn-label" id="label-connect">接続</span>
+  </button>
+  <button id="btn-debug" class="btn btn-icon" title="デバッグログの表示を切り替える">
+    <span aria-hidden="true" class="material-symbols-outlined">bug_report</span>
+    <span class="btn-label">デバッグログ</span>
+  </button>
+</div>
+
 <div class="panel-container">
   <section id="panel-badge" class="panel active">
-    <header class="toolbar">
-      <button id="btn-connect" class="btn btn-icon" title="Connect / Disconnect">
-        <span id="icon-connect" class="material-symbols-outlined">bluetooth</span>
-      </button>
-      <div id="badge-identity" class="status-item badge-identity" title="Connected Badge">
-        <span id="text-name" title="Badge Name"></span>
-        <span id="text-mac" class="badge-mac" title="MAC Address"></span>
-      </div>
-      <button id="btn-debug" class="btn btn-icon push-end" title="Toggle Debug Log">
-        <span class="material-symbols-outlined">bug_report</span>
-      </button>
-    </header>
 
     <main class="badge-panel">
+      <h2 class="section-heading">バッジへの操作</h2>
       <div class="command-group">
-        <div class="field-group">
-          <button id="btn-set-lang" class="btn btn-icon badge-cmd" title="Set Language" disabled>
-            <span class="material-symbols-outlined">language</span>
-          </button>
-          <label class="input-chip" title="Language">
-            <select id="select-lang" class="badge-cmd" disabled>
-              <option value="1">English</option>
-              <option value="8">日本語</option>
-            </select>
-          </label>
+        <div class="command-item">
+          <div class="field-group">
+            <button id="btn-set-lang" class="btn btn-icon badge-cmd" title="選んだ言語をバッジへ設定する" disabled>
+              <span aria-hidden="true" class="material-symbols-outlined">language</span>
+        <span class="btn-label">言語</span>
+            </button>
+            <label class="input-chip" title="バッジの言語">
+              <select id="select-lang" class="badge-cmd" disabled>
+                <option value="1">English</option>
+                <option value="8">日本語</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <button id="btn-call-badge" class="btn btn-icon badge-cmd" title="Call Badge" disabled>
-          <span class="material-symbols-outlined">e911_emergency</span>
-        </button>
-        <button id="btn-check-storage" class="btn btn-icon badge-cmd" title="Check Storage" disabled>
-          <span class="material-symbols-outlined">sync</span>
-        </button>
+        <div class="command-item">
+          <button id="btn-call-badge" class="btn btn-icon badge-cmd" title="バッジを鳴動させる" disabled>
+            <span aria-hidden="true" class="material-symbols-outlined">e911_emergency</span>
+        <span class="btn-label">バッジを鳴動</span>
+          </button>
+        </div>
+        <div class="command-item">
+          <button id="btn-check-storage" class="btn btn-icon badge-cmd" title="バッジの空き容量を読み直す" disabled>
+            <span aria-hidden="true" class="material-symbols-outlined">sync</span>
+        <span class="btn-label">空き容量</span>
+          </button>
+        </div>
       </div>
     </main>
   </section>
 
   <section id="panel-editor" class="panel" data-mode="image">
     <header class="toolbar">
-      <button id="btn-open-media" class="btn btn-icon" title="Open Media File">
-        <span class="material-symbols-outlined">folder_open</span>
+      <button id="btn-open-media" class="btn btn-icon" title="画像・動画・音声ファイルを選ぶ">
+        <span aria-hidden="true" class="material-symbols-outlined">folder_open</span>
+        <span class="btn-label">ファイル選択</span>
       </button>
       <input id="input-media" type="file" accept="image/*,video/*,audio/*">
 
-      <button id="btn-extract" class="btn btn-icon" title="Extract Media" disabled>
-        <span class="material-symbols-outlined">crop</span>
+      <button id="btn-extract" class="btn btn-icon" title="円の範囲をギャラリーへ追加する" disabled>
+        <span aria-hidden="true" class="material-symbols-outlined">crop</span>
+        <span class="btn-label" id="label-extract">ギャラリーへ追加</span>
       </button>
 
-      <label id="group-resolution" class="input-chip" title="Target Resolution">
-        <span class="material-symbols-outlined icon-label">aspect_ratio</span>
-        <select id="select-resolution" title="Resolution">
+      <button id="btn-close-audio" class="btn btn-icon" title="音声編集を閉じる">
+        <span aria-hidden="true" class="material-symbols-outlined">close</span>
+        <span class="btn-label">閉じる</span>
+      </button>
+
+      <label id="group-resolution" class="input-chip" title="出力サイズ">
+        <span aria-hidden="true" class="material-symbols-outlined icon-label">aspect_ratio</span>
+        <span class="field-label">出力サイズ</span>
+        <select id="select-resolution" title="出力サイズ">
           <option value="240x240">240x240</option>
           <option value="360x360">360x360</option>
         </select>
       </label>
 
-      <label id="group-max-size" class="input-chip" title="Max File Size (KiB)">
-        <span class="material-symbols-outlined icon-label">compress</span>
-        <input id="input-max-size" type="number" value="20" min="1" max="39" step="1" title="Max Size">
+      <label id="group-max-size" class="input-chip" title="最大ファイルサイズ（KiB）">
+        <span aria-hidden="true" class="material-symbols-outlined icon-label">compress</span>
+        <span class="field-label">最大サイズ</span>
+        <input id="input-max-size" type="number" value="20" min="1" max="39" step="1" title="最大ファイルサイズ">
         <span class="unit-label">KiB</span>
       </label>
 
-      <label id="group-quality" class="input-chip" title="JPEG Quality">
-        <span class="material-symbols-outlined icon-label">high_quality</span>
-        <input id="input-quality" type="number" value="90" min="1" max="100" step="1" title="Quality">
+      <label id="group-quality" class="input-chip" title="JPEG品質">
+        <span aria-hidden="true" class="material-symbols-outlined icon-label">high_quality</span>
+        <span class="field-label">JPEG品質</span>
+        <input id="input-quality" type="number" value="90" min="1" max="100" step="1" title="JPEG品質">
       </label>
 
-      <div id="group-pixelated" title="Toggle Pixelated Rendering">
-        <button id="btn-toggle-pixelated" class="btn btn-icon" title="Pixelated">
-          <span id="icon-pixelated" class="material-symbols-outlined">grid_off</span>
+      <div id="group-pixelated" title="ドット表示を切り替える">
+        <button id="btn-toggle-pixelated" class="btn btn-icon" title="ドット表示を切り替える">
+          <span aria-hidden="true" id="icon-pixelated" class="material-symbols-outlined">grid_off</span>
+        <span class="btn-label">ドット表示</span>
         </button>
       </div>
     </header>
 
+    <div class="step-guide"><strong>作り方</strong><span class="guide-chunk">選ぶ →</span> <span class="guide-chunk">円に合わせる →</span> <span class="guide-chunk">追加する</span></div>
+
     <div id="toolbar-rotate" class="toolbar sub-toolbar">
-      <span class="material-symbols-outlined icon-label" title="Rotate">rotate_right</span>
-      <input id="range-rotation" type="range" min="0" max="360" step="1" value="0" title="Rotation Angle">
-      <label class="input-chip" title="Rotation Angle (degrees)">
+      <span aria-hidden="true" class="material-symbols-outlined icon-label" title="回転">rotate_right</span>
+      <span class="field-label">回転</span>
+      <input id="range-rotation" type="range" min="0" max="360" step="1" value="0" title="回転角度">
+      <label class="input-chip" title="回転角度（度）">
         <input id="input-rotation" type="number" min="0" max="360" step="1" value="0">
         <span class="unit-label">°</span>
       </label>
     </div>
 
-    <main id="crop-stage" class="crop-stage" title="Drag to Pan, Scroll or Pinch to Zoom">
+    <main id="crop-stage" class="crop-stage" title="ドラッグで位置を動かし、スクロールやピンチで大きさを変えます">
       <img id="stage-image" class="stage-media" decoding="async">
       <video id="stage-video" class="stage-media" playsinline></video>
       <audio id="stage-audio"></audio>
-      <span id="stage-audio-icon" class="material-symbols-outlined stage-audio-icon">graphic_eq</span>
+      <span aria-hidden="true" id="stage-audio-icon" class="material-symbols-outlined stage-audio-icon">graphic_eq</span>
       <div id="crop-guide" class="crop-guide"></div>
       <div id="rotate-ring" class="rotate-ring">
-        <div id="rotate-handle" class="rotate-handle" title="Drag to Rotate">
-          <span class="material-symbols-outlined">rotate_right</span>
+        <div id="rotate-handle" class="rotate-handle" title="ドラッグして回転します">
+          <span aria-hidden="true" class="material-symbols-outlined">rotate_right</span>
         </div>
       </div>
     </main>
 
     <div id="trim-panel" class="trim-panel">
+      <div id="audio-empty" class="audio-empty" hidden>WAVがありません</div>
+      <div class="trim-guide"><strong>使う範囲</strong></div>
       <div class="field-group row-timeline">
-        <button id="btn-play" class="btn btn-icon" title="Play / Pause">
-          <span id="icon-play" class="material-symbols-outlined">play_arrow</span>
+        <button id="btn-play" class="btn btn-icon" title="再生する／一時停止する">
+          <span aria-hidden="true" id="icon-play" class="material-symbols-outlined">play_arrow</span>
+        <span class="btn-label">再生／一時停止</span>
         </button>
         <div class="timeline-track">
           <div class="timeline-rail"></div>
           <div id="timeline-fill" class="timeline-fill"></div>
           <div id="timeline-playhead" class="timeline-playhead"></div>
-          <input id="range-start" class="timeline-thumb" type="range" value="0" min="0" max="100" step="0.1" title="Start Handle">
-          <input id="range-end" class="timeline-thumb" type="range" value="100" min="0" max="100" step="0.1" title="End Handle">
+          <input id="range-start" class="timeline-thumb" type="range" value="0" min="0" max="100" step="0.1" title="開始位置">
+          <input id="range-end" class="timeline-thumb" type="range" value="100" min="0" max="100" step="0.1" title="終了位置">
         </div>
       </div>
       <div class="row-params">
-        <label class="input-chip" title="Start Time (s)">
-          <span class="material-symbols-outlined icon-label">start</span>
-          <input id="input-start" type="number" value="0.0" min="0" step="0.1" title="Start Time">
+        <label class="input-chip" title="開始位置（秒）">
+          <span aria-hidden="true" class="material-symbols-outlined icon-label">start</span>
+          <span class="field-label">開始位置</span>
+          <input id="input-start" type="number" value="0.0" min="0" step="0.1" title="開始位置">
           <span class="unit-label">s</span>
         </label>
-        <label class="input-chip" title="Clip Length (s)">
-          <span class="material-symbols-outlined icon-label">arrow_range</span>
-          <input id="input-length" type="number" value="0.0" min="0" step="0.1" title="Clip Length">
+        <label class="input-chip" title="切り出す長さ（秒）">
+          <span aria-hidden="true" class="material-symbols-outlined icon-label">arrow_range</span>
+          <span class="field-label">長さ</span>
+          <input id="input-length" type="number" value="0.0" min="0" step="0.1" title="切り出す長さ">
           <span class="unit-label">s</span>
         </label>
         <div class="param-slot-end">
-          <label id="group-total" class="input-chip" title="Total Duration (s)">
-            <span class="material-symbols-outlined icon-label">horizontal_align_right</span>
-            <input id="input-total" type="number" value="0.0" min="0" step="0.1" title="Total Duration">
+          <label id="group-total" class="input-chip" title="音声の合計時間（秒）">
+            <span aria-hidden="true" class="material-symbols-outlined icon-label">horizontal_align_right</span>
+            <span class="field-label">合計時間</span>
+            <input id="input-total" type="number" value="0.0" min="0" step="0.1" title="音声の合計時間">
             <span class="unit-label">s</span>
           </label>
-          <label id="group-fps" class="input-chip" title="Frame Rate (FPS)">
-            <span class="unit-label">FPS</span>
-            <input id="input-fps" type="number" value="5" min="1" max="15" step="1" title="Frame Rate">
+          <label id="group-fps" class="input-chip" title="フレームレート（FPS）">
+            <span class="field-label">FPS</span>
+            <input id="input-fps" type="number" value="5" min="1" max="15" step="1" title="フレームレート">
           </label>
         </div>
       </div>
@@ -957,85 +3035,114 @@
   </section>
 </div>
 
+<div class="gallery-guide"><span class="guide-chunk">並んだ画像を押すと</span><span class="guide-chunk">バッジへ送信・保存・削除</span></div>
+
 <footer class="asset-dock">
-  <button id="btn-import" class="btn btn-icon" title="Import JPEG / WAV">
-    <span class="material-symbols-outlined">library_add</span>
+  <button id="btn-import" class="btn btn-icon" title="完成したJPEGはギャラリーへ、WAVは音声トラックへ。編集なしで直接追加する">
+    <span aria-hidden="true" class="material-symbols-outlined">library_add</span>
+        <span class="btn-label">JPEG・WAV直接追加</span>
   </button>
   <input id="input-import" type="file" accept=".jpg,.jpeg,.wav" multiple>
   <div id="thumb-list" class="thumb-list"></div>
-  <button id="btn-edit-audio" class="btn btn-icon" title="Edit Audio Track">
-    <span id="icon-edit-audio" class="material-symbols-outlined">music_off</span>
+  <button id="btn-edit-audio" class="btn btn-icon" title="WAVを追加すると使えます" disabled>
+    <span aria-hidden="true" id="icon-edit-audio" class="material-symbols-outlined">music_off</span>
+        <span class="btn-label">音声編集</span>
   </button>
 </footer>
 
 <div class="status-bar">
-  <div class="status-item" title="Battery Level">
-    <span id="icon-battery" class="material-symbols-outlined status-icon">battery_full</span>
+  <div class="status-item" title="バッテリー残量">
+    <span aria-hidden="true" id="icon-battery" class="material-symbols-outlined status-icon">battery_full</span>
+    <span class="status-label">バッテリー</span>
     <span id="text-battery">--%</span>
   </div>
-  <div class="status-item" title="Display Resolution">
-    <span class="material-symbols-outlined status-icon">aspect_ratio</span>
+  <div class="status-item" title="バッジの画面サイズ">
+    <span aria-hidden="true" class="material-symbols-outlined status-icon">aspect_ratio</span>
+    <span class="status-label">画面サイズ</span>
     <span id="text-resolution">--x--</span>
   </div>
-  <div class="status-item" title="Free Storage">
+  <div class="status-item" title="バッジの空き容量">
+    <span class="status-label">空き容量</span>
     <span id="text-storage">-- KiB</span>
-    <span class="material-symbols-outlined status-icon">storage</span>
+    <span aria-hidden="true" class="material-symbols-outlined status-icon">storage</span>
   </div>
+  <div class="status-item version-label" title="開発中の版数">v25</div>
+</div>
+
+<div id="error-banner" class="error-banner" role="alert" hidden>
+  <span id="error-banner-text" class="error-banner-text"></span>
+  <button id="btn-dismiss-error" class="btn" title="エラー表示を閉じる">閉じる</button>
 </div>
 
 <dialog id="modal-preview" class="modal-overlay" tabindex="-1" data-first="true" data-last="true" data-multi="false" data-has-audio="false">
   <div class="preview-bar top">
-    <div id="text-counter" class="preview-text counter slot-center" title="Frame Counter"></div>
-    <button id="btn-close-preview" class="btn btn-icon btn-glass slot-end" title="Close Preview">
-      <span class="material-symbols-outlined">close</span>
+    <div id="text-counter" class="preview-text counter slot-center" title="画像の番号"></div>
+    <button id="btn-close-preview" class="btn btn-icon btn-glass slot-end" title="確認画面を閉じる">
+      <span aria-hidden="true" class="material-symbols-outlined">close</span>
+        <span class="btn-label">閉じる</span>
     </button>
   </div>
 
   <div class="preview-stage">
-    <div class="preview-actions area-upload">
-      <button id="btn-upload-image" class="btn btn-icon btn-glass" title="Upload Image">
-        <span class="material-symbols-outlined">image</span>
-      </button>
-      <button id="btn-upload-video" class="btn btn-icon btn-glass" title="Upload AVI Video">
-        <span class="material-symbols-outlined">animated_images</span>
-      </button>
-      <label id="group-loop" class="input-chip loop-chip" title="Loop Duration (s)">
-        <span class="material-symbols-outlined icon-label">laps</span>
-        <input id="input-loop" type="number" value="1.0" min="0.1" step="0.1" title="Loop Duration">
-        <span class="unit-label">s</span>
-      </label>
-    </div>
-
-    <button id="btn-prev-frame" class="btn btn-icon btn-glass" title="Previous Frame">
-      <span class="material-symbols-outlined">chevron_left</span>
+    <button id="btn-prev-frame" class="btn btn-icon btn-glass" title="前の画像を見る">
+      <span aria-hidden="true" class="material-symbols-outlined">chevron_left</span>
+        <span class="btn-label">前の画像</span>
     </button>
 
-    <img id="preview-image" class="preview-image" title="Frame Preview">
+    <img id="preview-image" class="preview-image" title="選択中の画像">
 
-    <button id="btn-next-frame" class="btn btn-icon btn-glass" title="Next Frame">
-      <span class="material-symbols-outlined">chevron_right</span>
+    <button id="btn-next-frame" class="btn btn-icon btn-glass" title="次の画像を見る">
+      <span aria-hidden="true" class="material-symbols-outlined">chevron_right</span>
+        <span class="btn-label">次の画像</span>
     </button>
+  </div>
 
-    <div class="preview-actions area-download">
-      <button id="btn-download-jpg" class="btn btn-icon btn-glass" title="Download JPEG">
-        <span class="material-symbols-outlined">download</span>
-      </button>
-      <button id="btn-download-zip" class="btn btn-icon btn-glass" title="Download ZIP Archive">
-        <span class="material-symbols-outlined">folder_zip</span>
-      </button>
-    </div>
+  <!-- One action row: send (primary) and saves together, delete apart.
+       閉じる stays in the top bar; its position is on hold. -->
+  <div class="preview-action-row">
+    <button id="btn-upload-image" class="btn btn-icon btn-glass" title="この画像をバッジへ送る">
+      <span aria-hidden="true" class="material-symbols-outlined">send</span>
+      <span class="btn-label">バッジへ送信</span>
+    </button>
+    <button id="btn-upload-video" class="btn btn-icon btn-glass" title="ギャラリーの画像を動画としてバッジへ送る">
+      <span aria-hidden="true" class="material-symbols-outlined">animated_images</span>
+      <span class="btn-label">動画送信</span>
+    </button>
+    <label id="group-loop" class="input-chip loop-chip" title="ループ時間（秒）">
+      <span aria-hidden="true" class="material-symbols-outlined icon-label">laps</span>
+      <span class="field-label">ループ時間</span>
+      <input id="input-loop" type="number" value="1.0" min="0.1" step="0.1" title="ループ時間">
+      <span class="unit-label">s</span>
+    </label>
+    <button id="btn-download-jpg" class="btn btn-icon btn-glass" title="この画像をJPEGで保存する">
+      <span aria-hidden="true" class="material-symbols-outlined">download</span>
+      <span class="btn-label">JPEG保存</span>
+    </button>
+    <button id="btn-download-zip" class="btn btn-icon btn-glass" title="ギャラリーの素材をZIPで保存する">
+      <span aria-hidden="true" class="material-symbols-outlined">folder_zip</span>
+      <span class="btn-label">ZIP保存</span>
+    </button>
+    <button id="btn-delete-frame" class="btn btn-icon btn-glass danger" title="この画像をギャラリーから削除する">
+      <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+        <span class="btn-label">削除</span>
+    </button>
   </div>
 
   <div class="preview-bar bottom">
-    <div id="text-details" class="preview-text details slot-center" title="Media Details"></div>
-    <button id="btn-delete-frame" class="btn btn-icon btn-glass danger slot-end" title="Delete Frame">
-      <span class="material-symbols-outlined">delete</span>
-    </button>
+    <div id="text-details" class="preview-text details slot-center" title="画像の情報"></div>
+  </div>
+
+  <div id="toast-upload-done" class="upload-done-toast" role="status" aria-live="polite">送信完了</div>
+
+  <div id="error-banner-preview" class="error-banner" role="alert" hidden>
+    <span id="error-banner-preview-text" class="error-banner-text"></span>
+    <button id="btn-dismiss-error-preview" class="btn" title="エラー表示を閉じる">閉じる</button>
   </div>
 </dialog>
 
 <dialog id="modal-progress" class="modal-overlay">
-  <div class="progress-box" title="Processing Progress">
+  <div class="progress-box" title="処理の進み具合">
+    <div class="progress-label">処理中</div>
     <progress id="bar-progress" value="0" max="100"></progress>
     <span id="text-progress" class="progress-text">0%</span>
   </div>
@@ -1205,7 +3312,7 @@
     const onError = () => {
       clearTimeout(timer);
       target.removeEventListener(name, onDone);
-      reject(new Error('Media load failed'));
+      reject(new Error('ファイルを読み込めませんでした'));
     };
     timer = setTimeout(onError, 15000);
     target.addEventListener(name, onDone, { once: true });
@@ -1225,7 +3332,7 @@
     const onError = () => {
       clearTimeout(timer);
       video.removeEventListener('seeked', onDone);
-      reject(new Error('Seek failed'));
+      reject(new Error('再生位置を移動できませんでした'));
     };
     timer = setTimeout(onError, 10000);
     video.addEventListener('seeked', onDone, { once: true });
@@ -1243,6 +3350,43 @@
     }
   };
 
+  let uploadDoneTimer = 0;
+  const showUploadDone = () => {
+    ui.toastUploadDone.classList.add('show');
+    clearTimeout(uploadDoneTimer);
+    uploadDoneTimer = setTimeout(() => ui.toastUploadDone.classList.remove('show'), 5000);
+  };
+  const hideUploadDone = () => {
+    clearTimeout(uploadDoneTimer);
+    ui.toastUploadDone.classList.remove('show');
+  };
+
+  // Errors are shown in the page, not in a dialog box, so the text
+  // can be copied and the preview stays open for a retry. The banner
+  // inside the preview dialog is used while it is open; the
+  // body-level one would sit under the modal top layer.
+  const hideError = () => {
+    ui.errorBanner.hidden = true;
+    ui.errorBannerPreview.hidden = true;
+  };
+  const showError = (message, err) => {
+    const detail = err ? `${err.name || 'Error'}: ${err.message || err}` : '';
+    const inPreview = ui.modalPreview.open;
+    const banner = inPreview ? ui.errorBannerPreview : ui.errorBanner;
+    const label = inPreview ? ui.errorBannerPreviewText : ui.errorBannerText;
+    (inPreview ? ui.errorBanner : ui.errorBannerPreview).hidden = true;
+    label.textContent = detail ? `${message}（${detail}）` : message;
+    banner.hidden = false;
+  };
+  ui.btnDismissError.addEventListener('click', hideError);
+  ui.btnDismissErrorPreview.addEventListener('click', hideError);
+  // A new action clears the old error; capture phase runs before the
+  // action itself, which may show a fresh one. Selecting the error
+  // text to copy it does not clear it.
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('button') && !event.target.closest('.error-banner')) hideError();
+  }, true);
+
   const runTaskWithBusy = async (task, showModal = false) => {
     if (state.busy) return;
     state.busy = true;
@@ -1255,6 +3399,7 @@
       await task();
     } finally {
       state.busy = false;
+      syncAudioUi();
       if (ui.modalProgress.open) ui.modalProgress.close();
       updateProgress(0, 1);
       if (ui.modalPreview.open) ui.modalPreview.focus();
@@ -1295,10 +3440,10 @@
   const sendRawPacket = (packet) => {
     const writeChunks = async () => {
       const txChar = ble.txChar;
-      if (!txChar) throw new Error('Badge disconnected');
+      if (!txChar) throw new Error('バッジとの接続が切れています');
       if (state.debug) logDebug(`[TX] ${formatPacket(packet)}`);
       for (let pos = 0; pos < packet.length; pos += SPEC.BLE_MTU) {
-        if (ble.txChar !== txChar) throw new Error('Badge disconnected');
+        if (ble.txChar !== txChar) throw new Error('バッジとの接続が切れています');
         await txChar.writeValueWithoutResponse(packet.subarray(pos, pos + SPEC.BLE_MTU));
       }
     };
@@ -1396,14 +3541,14 @@
       return;
     }
 
-    let errMsg = `Stream Error Code: ${code}`;
+    let errMsg = `送信エラー（コード: ${code}）`;
 
     if (code === 3) {
-      errMsg = 'Battery is too low for file transfer.';
+      errMsg = 'バッテリー残量が少ないため、ファイルを送れません。充電してからもう一度試してください。';
     } else if (code === 4) {
-      errMsg = 'Cannot transfer files while charging.';
+      errMsg = '充電中はファイルを送れません。充電ケーブルを外してからもう一度試してください。';
     } else if (code >= 100000000 && code < 200000000) {
-      errMsg = `Insufficient storage. Need ${((code - 100000000) / 1024).toFixed(1)} KiB more space.`;
+      errMsg = `バッジの空き容量が足りません。あと${((code - 100000000) / 1024).toFixed(1)} KiB必要です。`;
     }
 
     streamWaiter.reject(new Error(errMsg));
@@ -1422,6 +3567,7 @@
     document.querySelectorAll('.badge-cmd').forEach((btn) => { btn.disabled = !connected; });
     ui.btnConnect.classList.toggle('active', connected);
     ui.iconConnect.textContent = connected ? 'bluetooth_connected' : 'bluetooth';
+    ui.labelConnect.textContent = connected ? '切断' : '接続';
   };
 
   const handleBadgeDisconnect = () => {
@@ -1455,17 +3601,17 @@
     await sendBadgeCommand(PROTO.CLS_SYS, 0x01, u32be(packedTime));
 
     const macBytes = await queryBadgeData(PROTO.CLS_INFO, 0x0A);
-    if (macBytes.length >= 6) ui.textMac.textContent = `(${Array.from(macBytes.subarray(0, 6), toHex).join(':')})`;
+    if (macBytes.length >= 6) ui.textMac.textContent = Array.from(macBytes.subarray(0, 6), toHex).join(':');
 
     const nameBytes = await queryBadgeData(PROTO.CLS_INFO, 0x0C);
     if (nameBytes.length > 1) ui.textName.textContent = new TextDecoder().decode(nameBytes.subarray(1)).replace(/\0+$/, '');
 
     const specBytes = await queryBadgeData(PROTO.CLS_STORAGE, 0x02);
-    if (specBytes.length < 32 || specBytes[0] !== 0x01) throw new Error('Invalid badge specifications');
+    if (specBytes.length < 32 || specBytes[0] !== 0x01) throw new Error('バッジの仕様を読み取れませんでした');
     const width = readU16be(specBytes, 2);
     const height = readU16be(specBytes, 4);
     const maxChunk = readU16be(specBytes, 30);
-    if (!width || !height || maxChunk <= 4) throw new Error('Invalid badge specifications');
+    if (!width || !height || maxChunk <= 4) throw new Error('バッジの仕様を読み取れませんでした');
 
     Object.assign(state.badge, { width, height, maxChunk });
     const resLabel = `${width}x${height}`;
@@ -1501,7 +3647,7 @@
   };
 
   const connectBadge = async () => {
-    if (!navigator.bluetooth) throw new Error('Web Bluetooth API unavailable');
+    if (!navigator.bluetooth) throw new Error('このブラウザではWeb Bluetoothを使えません。ChromeまたはEdgeで開いてください');
     const selected = await navigator.bluetooth.requestDevice({
       filters: [{ manufacturerData: [{ companyIdentifier: 0xaa01 }] }],
       optionalServices: [BLE_UUID.SERVICE, BLE_UUID.BATTERY_SVC]
@@ -1519,7 +3665,10 @@
       await ble.rxChar.startNotifications();
       await setupOptionalServices(server, service);
       await initializeBadgeSession();
-      if (ble.device?.gatt.connected) updateConnectionUi(true);
+      if (ble.device?.gatt.connected) {
+        updateConnectionUi(true);
+        switchPanel(true);
+      }
     } catch (err) {
       if (ble.device?.gatt.connected) {
         ble.device.gatt.disconnect();
@@ -1532,12 +3681,12 @@
 
   const streamBlobToBadge = async (blob, onProgress) => {
     const tokenPayload = await queryBadgeData(PROTO.CLS_STORAGE, 0x03);
-    if (tokenPayload.length < 6) throw new Error('Invalid transfer token response');
+    if (tokenPayload.length < 6) throw new Error('送信の準備に失敗しました');
     const streamToken = readU32be(tokenPayload, 2);
 
     const raw = new Uint8Array(await blob.arrayBuffer());
     const { maxChunk } = state.badge;
-    if (!ble.txChar || maxChunk <= 4) throw new Error('Badge disconnected');
+    if (!ble.txChar || maxChunk <= 4) throw new Error('バッジとの接続が切れています');
     const totalLen = raw.length;
     const chunks = [];
     for (let pos = 0, idx = 1; pos < totalLen; idx++) {
@@ -1953,7 +4102,38 @@
     ui.tabEditor.classList.toggle('active', toEditor);
   };
 
-  const updateEditorModeUi = () => { ui.panelEditor.dataset.mode = state.mode; };
+  // 「音声編集」はWAVがあるときだけ押せる。音声モードで編集対象が
+  // ないときは、0.0sの欄ではなく「WAVがありません」を出す。
+  const syncAudioUi = () => {
+    const hasAudio = Boolean(state.assets.audioTrack);
+    ui.btnEditAudio.disabled = !hasAudio;
+    ui.btnEditAudio.title = hasAudio ? '音声トラックを編集する' : 'WAVを追加すると使えます';
+    ui.btnEditAudio.classList.toggle('active', hasAudio);
+    ui.iconEditAudio.textContent = hasAudio ? 'music_note' : 'music_off';
+    const audioEmpty = state.mode === 'audio' && !state.busy
+      && !state.assets.rawAudio && !state.assets.audioTrack;
+    ui.audioEmpty.hidden = !audioEmpty;
+    ui.trimPanel.classList.toggle('audio-empty-state', audioEmpty);
+    if (audioEmpty) ui.btnExtract.disabled = true;
+  };
+
+  const updateEditorModeUi = () => {
+    ui.panelEditor.dataset.mode = state.mode;
+    syncAudioUi();
+    ui.labelExtract.textContent = state.mode === 'audio'
+      ? '範囲確定'
+      : state.mode === 'video'
+        ? 'ギャラリーへ追加'
+        : 'ギャラリーへ追加';
+  };
+
+  const closeAudioEditor = () => {
+    if (state.busy || state.mode !== 'audio') return;
+    clearStageMedia();
+    state.mode = 'image';
+    updateEditorModeUi();
+    ui.btnExtract.disabled = true;
+  };
 
   const updatePlayheadPosition = () => {
     if (!hasTimeline() || state.playheadRaf) return;
@@ -2098,11 +4278,11 @@
     const { hasAudio, pcmLen, duration, fps } = getClipMetrics();
     const isMulti = count > 1 || hasAudio;
 
-    let details = `${frame.name}\nImage ${frame.width}x${frame.height} ${(frame.blob.size / 1024).toFixed(1)} KiB`;
+    let details = `${frame.name}\n画像 ${frame.width}x${frame.height}、${(frame.blob.size / 1024).toFixed(1)} KiB`;
     if (isMulti) {
       const aviKiB = (calculateAviSize(state.assets.frames, pcmLen) / 1024).toFixed(1);
-      const audioLabel = hasAudio ? `Audio ${duration.toFixed(1)}s` : `Loop ${duration.toFixed(1)}s`;
-      details += `\n${audioLabel} | AVI ${aviKiB} KiB ${fps.toFixed(1)}fps`;
+      const audioLabel = hasAudio ? `音声 ${duration.toFixed(1)}秒` : `ループ ${duration.toFixed(1)}秒`;
+      details += `\n${audioLabel}／動画ファイル ${aviKiB} KiB、${fps.toFixed(1)}fps`;
     }
 
     ui.modalPreview.dataset.multi = isMulti;
@@ -2117,7 +4297,7 @@
     state.previewIdx = idx;
 
     ui.previewImage.src = state.assets.frames[idx].url;
-    ui.textCounter.textContent = `${idx + 1} / ${count}`;
+    ui.textCounter.textContent = `${count}枚中 ${idx + 1}枚目`;
 
     ui.modalPreview.dataset.first = idx === 0;
     ui.modalPreview.dataset.last = idx === count - 1;
@@ -2132,15 +4312,13 @@
       ...state.assets.frames.map((frame, idx) =>
         Object.assign(document.createElement('img'), {
           className: 'thumb-item',
-          title: 'Preview Frame',
+          title: '押すと確認画面を開きます',
           src: frame.url,
           onclick: () => openPreviewModal(idx)
         })
       )
     );
-    const hasAudio = Boolean(state.assets.audioTrack);
-    ui.btnEditAudio.classList.toggle('active', hasAudio);
-    ui.iconEditAudio.textContent = hasAudio ? 'music_note' : 'music_off';
+    syncAudioUi();
     ui.thumbList.scrollLeft = ui.thumbList.scrollWidth;
   };
 
@@ -2177,7 +4355,7 @@
         ui.stageVideo.src = url;
         const videoWait = waitMediaEvent(ui.stageVideo, 'loadeddata');
         const videoTask = videoWait.then(() => {
-          if (!ui.stageVideo.videoWidth || !ui.stageVideo.videoHeight) throw new Error('Video track unavailable');
+          if (!ui.stageVideo.videoWidth || !ui.stageVideo.videoHeight) throw new Error('動画を読み込めませんでした');
           fitMediaToStage(ui.stageVideo, ui.stageVideo.videoWidth, ui.stageVideo.videoHeight);
         });
         const [decodedAudio] = await Promise.all([audioTask, videoTask]);
@@ -2189,7 +4367,7 @@
 
       ui.stageImage.src = url;
       await ui.stageImage.decode();
-      if (!ui.stageImage.naturalWidth || !ui.stageImage.naturalHeight) throw new Error('Image unavailable');
+      if (!ui.stageImage.naturalWidth || !ui.stageImage.naturalHeight) throw new Error('画像を読み込めませんでした');
       fitMediaToStage(ui.stageImage, ui.stageImage.naturalWidth, ui.stageImage.naturalHeight);
       ui.btnExtract.disabled = false;
     } catch (err) {
@@ -2198,7 +4376,7 @@
       state.mode = 'image';
       updateEditorModeUi();
       URL.revokeObjectURL(url);
-      alert(`Error loading media: ${err.message}`);
+      showError('ファイルを読み込めませんでした', err);
     }
   });
 
@@ -2278,7 +4456,7 @@
         appendFrame(file, bmp.width || fallbackWidth, bmp.height || fallbackHeight, true);
         bmp.close();
       } catch (err) {
-        throw new Error(`Failed to decode image ${file.name}`);
+        throw new Error(`画像を読み込めませんでした: ${file.name}`);
       }
       return;
     }
@@ -2298,7 +4476,7 @@
       initializeTimeline(rendered.duration);
       ui.btnExtract.disabled = false;
     } catch (err) {
-      throw new Error(`Failed to decode audio ${file.name}`);
+      throw new Error(`音声を読み込めませんでした: ${file.name}`);
     }
   };
 
@@ -2366,6 +4544,12 @@
       return;
     }
 
+    if (event.key === 'Escape' && state.mode === 'audio') {
+      closeAudioEditor();
+      event.preventDefault();
+      return;
+    }
+
     if (ui.panelEditor.dataset.mode === 'audio' || ui.btnExtract.disabled) return;
 
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
@@ -2403,32 +4587,35 @@
   const validateFramesForUpload = (frames) => {
     if (!frames.length) return false;
     if (!ble.txChar || ble.connecting) {
-      if (ui.modalPreview.open) ui.modalPreview.close();
-      switchPanel(false);
+      showError(ble.connecting
+        ? 'バッジへ接続中です。接続が終わってから送信してください'
+        : 'バッジへ接続していません。接続してから送信してください');
       return false;
     }
     const { width, height, maxChunk } = state.badge;
     if (!width || !height || maxChunk <= 4) {
-      alert('Badge specifications unknown. Please reconnect.');
+      showError('バッジの仕様が分かりません。接続し直してください');
       return false;
     }
     if (frames.some((f) => f.width !== width || f.height !== height)) {
-      alert(`Image resolution must be ${width}x${height}px.`);
+      showError(`画像サイズは${width}x${height}pxでなければバッジへ送れません`);
       return false;
     }
     if (frames.some((f) => f.blob.size <= 0 || f.blob.size > SPEC.MAX_JPG_BYTES)) {
-      alert(`Image size must be between 1 and ${SPEC.MAX_JPG_BYTES} bytes.`);
+      showError(`画像ファイルは1バイト以上、${SPEC.MAX_JPG_BYTES}バイト以下でなければバッジへ送れません`);
       return false;
     }
     return true;
   };
 
   const uploadBlobToBadge = async (blob) => {
+    hideUploadDone();
     try {
       await streamBlobToBadge(blob, updateProgress);
       await updateStorageSpace();
+      showUploadDone();
     } catch (err) {
-      alert(`Upload failed: ${err.message}`);
+      showError('バッジへ送れませんでした', err);
     }
   };
 
@@ -2446,7 +4633,7 @@
       try {
         await connectBadge();
       } catch (err) {
-        if (err.name !== 'NotFoundError') alert(`Connection failed: ${err.message}`);
+        if (err.name !== 'NotFoundError') showError('バッジへ接続できませんでした', err);
       } finally {
         ble.connecting = false;
       }
@@ -2458,7 +4645,7 @@
     });
 
     const bindCommand = (btn, task) => btn.addEventListener('click', async () => {
-      try { await task(); } catch (err) { alert(`Command failed: ${err.message}`); }
+      try { await task(); } catch (err) { showError('バッジへの操作に失敗しました', err); }
     });
     bindCommand(ui.btnSetLang, () => sendBadgeCommand(PROTO.CLS_SYS, 0x15, [parseInt(ui.selectLang.value, 10)]));
     bindCommand(ui.btnCallBadge, () => sendBadgeCommand(PROTO.CLS_SYS, 0x0B, [0x01]));
@@ -2554,7 +4741,7 @@
           appendFrame(blob, width, height);
         });
       } catch (err) {
-        alert(`Extraction failed: ${err.message}`);
+        showError('ギャラリーへ追加できませんでした', err);
       }
     });
 
@@ -2577,7 +4764,7 @@
           try {
             await importAssetFile(files[i], width, height);
           } catch (err) {
-            alert(`Error importing file: ${err.message}`);
+            showError(`ファイル「${files[i].name}」を取り込めませんでした`, err);
           }
           if (files.length > 1) updateProgress(i + 1, files.length);
         }
@@ -2586,7 +4773,7 @@
     });
 
     ui.btnEditAudio.addEventListener('click', () => {
-      if (state.busy) return;
+      if (state.busy || !state.assets.audioTrack) return;
       clearStageMedia();
       state.mode = 'audio';
       switchPanel(true);
@@ -2598,6 +4785,8 @@
       initializeTimeline(track ? track.buffer.duration : 0);
       ui.btnExtract.disabled = false;
     });
+
+    ui.btnCloseAudio.addEventListener('click', closeAudioEditor);
 
     ui.btnTogglePixelated.addEventListener('click', () => {
       state.pixelated = !state.pixelated;
@@ -2816,7 +5005,7 @@
           }
           downloadBlob(buildZipBlob(entries), `badge_bundle_${Date.now()}.zip`);
         } catch (err) {
-          alert(`Download failed: ${err.message}`);
+          showError('ZIPを保存できませんでした', err);
         }
       }, true);
     });
@@ -2832,7 +5021,7 @@
       if (state.busy || !validateFramesForUpload(state.assets.frames)) return;
       const { fps } = getClipMetrics();
       if (fps <= 0 || fps > SPEC.MAX_FPS) {
-        alert(`Failed to build AVI: Frame rate (${fps.toFixed(1)}fps) exceeds the ${SPEC.MAX_FPS}fps limit.`);
+        showError(`動画を作れませんでした。フレームレート${fps.toFixed(1)}fpsが上限${SPEC.MAX_FPS}fpsを超えています`);
         return;
       }
       const { width, height } = state.badge;
@@ -2841,7 +5030,7 @@
         try {
           aviBlob = await buildAviBlob(state.assets.frames, width, height, fps, state.assets.audioTrack?.pcmBytes);
         } catch (err) {
-          alert(`Failed to build AVI: ${err.message}`);
+          showError('動画を作れませんでした', err);
           return;
         }
         await uploadBlobToBadge(aviBlob);
