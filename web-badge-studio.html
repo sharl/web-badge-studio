@@ -2869,6 +2869,13 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     /* Development version, bottom-right of the status bar.
        Remove before release. */
     .version-label {
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .original-credit {
       margin-inline-start: auto;
       color: var(--fg-muted);
       font-size: 12px;
@@ -3098,7 +3105,8 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     <span id="text-storage">-- KiB</span>
     <span aria-hidden="true" class="material-symbols-outlined status-icon">storage</span>
   </div>
-  <div class="status-item version-label" title="開発中の版数">v26</div>
+  <div class="status-item original-credit"><a href="https://usokawa.github.io/web-badge-studio/web-badge-studio.html">original by @usokawa</a></div>
+  <div class="status-item version-label" title="開発中の版数">v27</div>
 </div>
 
 <div id="error-banner" class="error-banner" role="alert" hidden>
