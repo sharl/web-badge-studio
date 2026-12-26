@@ -2834,6 +2834,38 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       }
     }
 
+    /* Short windows (shared tab, 150% text): never crush the left
+       column rows. Tighten spacing a little, and if height still
+       runs out, the editor panel scrolls instead of clipping. */
+    #panel-editor.active {
+      overflow-y: auto;
+    }
+
+    #panel-editor > header.toolbar,
+    #panel-editor .step-guide,
+    #toolbar-rotate {
+      min-height: min-content;
+    }
+
+    #panel-editor > header.toolbar {
+      gap: 6px;
+      padding: 8px 10px;
+    }
+
+    #panel-editor > header.toolbar .btn-icon,
+    #panel-editor > header.toolbar .input-chip {
+      min-height: 38px;
+      padding: 4px 12px;
+    }
+
+    #panel-editor .step-guide {
+      padding: 5px 12px;
+    }
+
+    #toolbar-rotate {
+      padding: 6px 10px;
+    }
+
     /* Development version, bottom-right of the status bar.
        Remove before release. */
     .version-label {
@@ -3066,7 +3098,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     <span id="text-storage">-- KiB</span>
     <span aria-hidden="true" class="material-symbols-outlined status-icon">storage</span>
   </div>
-  <div class="status-item version-label" title="開発中の版数">v25</div>
+  <div class="status-item version-label" title="開発中の版数">v26</div>
 </div>
 
 <div id="error-banner" class="error-banner" role="alert" hidden>
